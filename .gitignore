@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+venv/
+.venv/
+
+# Variables de entorno (contraseñas y claves secretas)
+.env
+
+# Node / React
+node_modules/
+dist/
+
+# Imágenes de referencia, no son parte del código
+Ejemplos ecommers/
