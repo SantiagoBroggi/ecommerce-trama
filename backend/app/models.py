@@ -53,3 +53,27 @@ class Variante(Base):
 "Por ejemplo: class Producto(Base):"
 "                  __tablename__ = 'productos' "
 "En lugar de escribir directamente una instrucción SQL para crear una tabla, definimos una clase que representa esa tabla (a esta metodología se la conoce como ORM: Object Relational Mapper)."
+
+
+"---------------------------------------------------------------------------"
+"Este archivo se encarga de definir los modelos de datos de la aplicación, es decir, las clases que representan las tablas de nuestra base de datos. "
+"Utilizando SQLAlchemy, se crean tres modelos: Categoria, Producto y Variante, que corresponden a las tablas categorias, productos y variantes"
+"Cada modelo define sus columnas, sus tipos de datos y sus claves primarias y foráneas. Por ejemplo: "
+"  * Producto contiene información como el nombre, la descripción, el precio y el estado del producto"
+"  * Variante almacena sus talles, colores y cantidades disponibles en stock."
+
+"Además, el archivo establece las relaciones entre los modelos mediante relationship() y back_populates. "
+"Esto permite que una categoría pueda acceder a todos sus productos, que un producto pueda acceder a su categoría y a sus variantes, y que una variante pueda acceder al producto al que pertenece."
+
+"En definitiva, este archivo define cómo se organiza y relaciona la información que almacena nuestro ecommerce en la base de datos, "
+"sirviendo como estructura sobre la cual SQLAlchemy realizará las consultas y operaciones correspondientes."
+""
+"Conceptos importantes "
+"  Base: clase base de la que heredan los modelos. "
+"  mapped_column(): define las columnas de las tablas."
+"  Mapped: indica el tipo de dato de cada atributo."
+"  primary_key: establece una clave primaria (PK)."
+"  ForeignKey: establece una clave foránea (FK)."
+"  relationship(): permite relacionar los modelos entre sí."
+"  back_populates: conecta ambos lados de una relación."
+"---------------------------------------------------------------------------"

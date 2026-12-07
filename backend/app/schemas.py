@@ -31,3 +31,9 @@ class ProductoOut(BaseModel):
 class ProductoDetalleOut(ProductoOut):
     variantes: list[VarianteOut]
 
+class ProductosPagina(BaseModel):
+    items: list[ProductoOut]
+    total: int
+    pagina: int
+    por_pagina: int
+    paginas: int

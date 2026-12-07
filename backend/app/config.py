@@ -1,4 +1,5 @@
 "Este archivo lee la configuración del .env"
+"Gestiona la configuración del proyecto"
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -15,4 +16,23 @@ settings = Settings()
 
 "No se escribe la contraseña directamente en el código, ya que el código se sube"
 "a GitHub y el .env no: se lo excluye en el .gitignore."
+
+"---------------------------------------------------------------------------"
+"Este archivo se encarga de gestionar la configuración general del proyecto,"
+"especialmente los datos necesarios para conectarse a la base de datos, para ello "
+"utiliza pydantic-settings (biblioteca que permite obtener y validar configuraciones almacenadas en variables de entorno). "
+
+"La clase Settings define qué configuraciones necesaita la aplicación; en este caso,"
+"database_url, que contiene la dirección de conexión a la base de datos. Luego, mediante"
+"SettingsConfigDict(env_file='.env') se indica que debe buscar esas configuraciones en "
+"el archivo .env ubicado en el proyecto."
+
+"Finalmente, settings = Settings() crea una instancia de la clase Settings, es decir,"
+"carga las configuraciones y las deja disponibles para que otros archivos puedan usarlas."
+"Por ejemplo, database.py puede importar settings para obtener la dirección de conexión "
+"a la base de datos mediante settings.database_url, sin necesidad de escribir esa dirección"
+"directamente en el código. De esta manera, centralizamos la configuración y evitamos exponer"
+"datos sensibles dentro de los archivos Python"
+"---------------------------------------------------------------------------"
+
 
