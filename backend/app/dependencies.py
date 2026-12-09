@@ -35,5 +35,15 @@ def get_usuario_actual(
 
     return usuario
 
-
 UsuarioActual = Annotated[Usuario, Depends(get_usuario_actual)]
+
+def get_admin(usuario: UsuarioActual) -> Usuario:
+    if not usuario.es_admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Necesitás permisos de administrador",
+        )
+    return usuario 
+
+AdminActual = Annotated[Usuario, Depends(get_admin)]
+
