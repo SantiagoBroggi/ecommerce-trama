@@ -1,11 +1,13 @@
 from fastapi import FastAPI
 
-from app.routers import categorias, productos
+from app.routers import auth, categorias, productos
 
 app = FastAPI(title="TRAMA API")
 
+app.include_router(auth.router)
 app.include_router(categorias.router)
 app.include_router(productos.router)
+
 
 
 @app.get("/", tags=["Inicio"])
