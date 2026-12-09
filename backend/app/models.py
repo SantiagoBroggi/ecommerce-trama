@@ -54,6 +54,15 @@ class Usuario(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
+class Favorito(Base):
+    __tablename__ = "favoritos"
+
+    usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id"), primary_key=True)
+    producto_id: Mapped[int] = mapped_column(ForeignKey("productos.id"), primary_key=True)
+    creado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
 "-----------------------------------------------------------------------------------------"
 
 "El código de este archivo es muy importante porque representa una parte fundamental de cualquier sistema comercial: la administración de categorías, productos y variantes."
