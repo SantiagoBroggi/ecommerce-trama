@@ -1,0 +1,36 @@
+.header {
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.header-interior {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 72px;
+}
+
+.logo {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  color: var(--color-primario-oscuro);
+}
+
+.header-nav,
+.header-acciones {
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.header-acciones {
+  margin-left: auto;
+}
+
+.header a.active {
+  color: var(--color-primario);
+  font-weight: 600;
+}

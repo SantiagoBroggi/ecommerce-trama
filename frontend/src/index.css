@@ -115,3 +115,9 @@ select {
 .btn-secundario:hover {
   border-color: var(--color-primario);
 }
+
+.pagina {
+  padding-top: 32px;
+  padding-bottom: 64px;
+  min-height: 60vh;
+}
