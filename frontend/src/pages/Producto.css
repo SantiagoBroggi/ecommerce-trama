@@ -1,0 +1,245 @@
+.producto {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.migas {
+  font-size: 14px;
+  color: var(--color-texto-suave);
+}
+
+.migas a:hover {
+  color: var(--color-primario);
+  text-decoration: underline;
+}
+
+.producto-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/* ----- Imagen ----- */
+.producto-imagen {
+  flex: 1 1 420px;
+  position: relative;
+  min-height: 520px;
+  border-radius: 20px;
+  background: var(--color-tinte);
+  color: #8e977f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.producto-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.producto-descuento {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--color-primario-oscuro);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* ----- Información ----- */
+.producto-info {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.producto-categoria {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primario);
+}
+
+.producto-info h1 {
+  font-size: 36px;
+  margin-top: -12px;
+}
+
+.producto-precios {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.producto-precios .precio {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.producto-precios s {
+  font-size: 18px;
+  color: #6b6f66;
+}
+
+.producto-cuotas {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.producto-descripcion {
+  margin: 0;
+  line-height: 1.6;
+  color: #45503a;
+}
+
+/* ----- Opciones de color y talle ----- */
+.opcion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcion-titulo {
+  font-size: 14px;
+}
+
+.colores,
+.talles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.color {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #c9ccc2;
+  cursor: pointer;
+}
+
+.color[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--color-primario-oscuro);
+}
+
+.color:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.talle {
+  min-width: 56px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radio-chico);
+  border: 1px solid #d9ddd0;
+  background: var(--color-superficie);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.talle:hover:not(:disabled) {
+  border-color: var(--color-primario);
+}
+
+.talle[aria-pressed="true"] {
+  background: var(--color-primario-oscuro);
+  border-color: var(--color-primario-oscuro);
+  color: #fff;
+}
+
+.talle:disabled {
+  color: #a5a9a0;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.stock {
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+.stock-poco {
+  color: var(--color-oferta);
+  font-weight: 600;
+}
+
+/* ----- Cantidad y botón ----- */
+.producto-compra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cantidad {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border: 1px solid #d9ddd0;
+  border-radius: var(--radio-chico);
+  background: var(--color-superficie);
+}
+
+.cantidad button {
+  width: 48px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cantidad button:disabled {
+  color: #c2c5bd;
+  cursor: not-allowed;
+}
+
+.cantidad span {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.producto-agregar {
+  flex: 1 1 200px;
+  height: 52px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.producto-mensaje {
+  margin: 0;
+  background: var(--color-tinte);
+  color: var(--color-primario-oscuro);
+  border-radius: var(--radio-chico);
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+/* ----- Otros ----- */
+.relacionados h2 {
+  font-size: 28px;
+  margin: 32px 0 24px;
+}
+
+.producto-no-encontrado {
+  text-align: center;
+  padding: 64px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}

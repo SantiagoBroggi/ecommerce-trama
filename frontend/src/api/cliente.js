@@ -11,7 +11,9 @@ export async function pedir(ruta, opciones = {}) {
     } catch {
       // La respuesta no era JSON: nos quedamos con el mensaje genérico
     }
-    throw new Error(mensaje);
+    const error = new Error(mensaje);
+    error.status = respuesta.status;
+    throw error;
   }
 
   if (respuesta.status === 204) return null;

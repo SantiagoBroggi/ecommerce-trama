@@ -2,11 +2,15 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 
 import { IconoBolsa, IconoBuscar, IconoUsuario } from "./Iconos";
+
+import { useCarrito } from "../context/CarritoContext";
+
 import "./Header.css";
 
 function Header() {
   const [busqueda, setBusqueda] = useState("");
   const navigate = useNavigate();
+  const { cantidadTotal } = useCarrito();
 
   function buscar(evento) {
     evento.preventDefault();
@@ -44,8 +48,13 @@ function Header() {
           <NavLink to="/login" className="header-icono" aria-label="Mi cuenta">
             <IconoUsuario />
           </NavLink>
-          <NavLink to="/carrito" className="header-icono" aria-label="Carrito">
+                   <NavLink
+            to="/carrito"
+            className="header-icono header-carrito"
+            aria-label={`Carrito, ${cantidadTotal} productos`}
+          >
             <IconoBolsa />
+            {cantidadTotal > 0 && <span className="header-badge">{cantidadTotal}</span>}
           </NavLink>
         </div>
       </div>
