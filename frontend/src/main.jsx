@@ -4,14 +4,17 @@ import { BrowserRouter } from "react-router";
 
 import App from "./App.jsx";
 import { CarritoProvider } from "./context/CarritoContext.jsx";
+import { SesionProvider } from "./context/SesionContext.jsx";
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <CarritoProvider>
-        <App />
-      </CarritoProvider>
+      <SesionProvider>
+        <CarritoProvider>
+          <App />
+        </CarritoProvider>
+      </SesionProvider>
     </BrowserRouter>
   </StrictMode>
 );

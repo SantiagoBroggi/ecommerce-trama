@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 
-import { IconoBolsa, IconoBuscar, IconoUsuario } from "./Iconos";
+import { IconoBolsa, IconoBuscar, IconoCorazon, IconoUsuario } from "./Iconos";
+import { useSesion } from "../context/SesionContext";
 
 import { useCarrito } from "../context/CarritoContext";
 
@@ -11,6 +12,7 @@ function Header() {
   const [busqueda, setBusqueda] = useState("");
   const navigate = useNavigate();
   const { cantidadTotal } = useCarrito();
+  const { usuario } = useSesion();
 
   function buscar(evento) {
     evento.preventDefault();
@@ -45,10 +47,21 @@ function Header() {
         </form>
 
         <div className="header-acciones">
-          <NavLink to="/login" className="header-icono" aria-label="Mi cuenta">
+          
+          <NavLink
+            to="/login"
+            className="header-icono header-cuenta"
+            aria-label={usuario ? `Mi cuenta: ${usuario.nombre}` : "Ingresar"}
+          >
             <IconoUsuario />
+            {usuario && <span className="header-nombre">{usuario.nombre.split(" ")[0]}</span>}
           </NavLink>
-                   <NavLink
+          
+          <NavLink to="/favoritos" className="header-icono" aria-label="Favoritos">
+            <IconoCorazon />
+          </NavLink>
+          
+          <NavLink
             to="/carrito"
             className="header-icono header-carrito"
             aria-label={`Carrito, ${cantidadTotal} productos`}

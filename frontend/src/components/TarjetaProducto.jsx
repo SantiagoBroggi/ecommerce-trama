@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
+import { useSesion } from "../context/SesionContext";
 import { formatearPrecio } from "../utils/formato";
 import { IconoCorazon, IconoRemera } from "./Iconos";
 import "./TarjetaProducto.css";
@@ -8,11 +8,23 @@ import "./TarjetaProducto.css";
 const FONDOS = ["#dde3d3", "#e9e4da", "#d9dee3", "#ede3d9", "#e2e6dc", "#e4e0d6"];
 
 function TarjetaProducto({ producto }) {
-  const [favorito, setFavorito] = useState(false);
+  const { usuario, esFavorito, alternarFavorito } = useSesion();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const { id, nombre, precio, precio_anterior, imagen_url, categoria } = producto;
   const descuento = precio_anterior ? Math.round((1 - precio / precio_anterior) * 100) : 0;
   const fondo = FONDOS[id % FONDOS.length];
+
+  const favorito = esFavorito(id);
+
+  function clicFavorito() {
+    if (!usuario) {
+      navigate("/login", { state: { desde: location.pathname + location.search } });
+      return;
+    }
+    alternarFavorito(id);
+  }
 
   return (
     <article className="tarjeta">
@@ -33,7 +45,7 @@ function TarjetaProducto({ producto }) {
           className="tarjeta-favorito"
           aria-label={favorito ? "Quitar de favoritos" : "Agregar a favoritos"}
           aria-pressed={favorito}
-          onClick={() => setFavorito(!favorito)}
+          onClick={clicFavorito}
         >
           <IconoCorazon lleno={favorito} tamano={20} />
         </button>

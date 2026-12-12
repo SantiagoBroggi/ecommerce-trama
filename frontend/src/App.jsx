@@ -8,6 +8,7 @@ import Login from "./pages/Login";
 import NoEncontrada from "./pages/NoEncontrada";
 import Producto from "./pages/Producto";
 import Tienda from "./pages/Tienda";
+import Favoritos from "./pages/Favoritos";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           <Route path="/producto/:id" element={<Producto />} />
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/favoritos" element={<Favoritos />} />
           <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </main>

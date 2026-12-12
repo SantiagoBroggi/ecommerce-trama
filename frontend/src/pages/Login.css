@@ -1,0 +1,91 @@
+.login {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.login-tarjeta {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.login-pestanas {
+  display: flex;
+}
+
+.login-pestanas button {
+  flex: 1;
+  height: 56px;
+  border: 0;
+  border-bottom: 2px solid var(--color-borde);
+  background: var(--color-fondo);
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+}
+
+.login-pestanas button[aria-selected="true"] {
+  background: var(--color-superficie);
+  border-bottom-color: var(--color-primario);
+  color: var(--color-texto);
+}
+
+.login-form {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-form input {
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d9ddd0;
+  border-radius: var(--radio-chico);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.login-form input:focus {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 1px;
+}
+
+.login-ayuda {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+.login-form .mensaje-error {
+  margin: 0;
+}
+
+.cuenta {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.cuenta h1 {
+  font-size: 32px;
+}
+
+.cuenta-acciones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}

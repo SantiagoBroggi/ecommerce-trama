@@ -109,3 +109,15 @@
   align-items: center;
   justify-content: center;
 }
+
+.header-cuenta {
+  width: auto;
+  min-width: 44px;
+  padding: 0 10px;
+  gap: 6px;
+}
+
+.header-nombre {
+  font-size: 14px;
+  font-weight: 600;
+}

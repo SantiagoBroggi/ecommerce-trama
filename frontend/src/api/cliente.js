@@ -1,7 +1,13 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-export async function pedir(ruta, opciones = {}) {
-  const respuesta = await fetch(`${API_URL}${ruta}`, opciones);
+export async function pedir(ruta, { token, headers, ...opciones } = {}) {
+  const respuesta = await fetch(`${API_URL}${ruta}`, {
+    ...opciones,
+    headers: {
+      ...headers,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
 
   if (!respuesta.ok) {
     let mensaje = `Error ${respuesta.status}`;
