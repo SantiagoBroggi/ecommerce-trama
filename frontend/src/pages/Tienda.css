@@ -1,0 +1,158 @@
+.tienda-titulo {
+  font-size: 36px;
+  margin-bottom: 28px;
+}
+
+.tienda-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+/* ----- Filtros ----- */
+.filtros {
+  flex: 1 1 220px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filtro,
+.filtro fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.filtro {
+  border-top: 1px solid var(--color-borde);
+  padding-top: 16px;
+}
+
+.filtro legend {
+  font-weight: 700;
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.filtro-opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filtro-opcion input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primario);
+}
+
+.filtro-precios {
+  display: flex;
+  gap: 8px;
+}
+
+.filtro-precios label {
+  flex: 1;
+  font-size: 12px;
+  color: var(--color-texto-suave);
+}
+
+.filtro-precios input {
+  width: 100%;
+  height: 40px;
+  margin-top: 4px;
+  padding: 0 10px;
+  border: 1px solid #d9ddd0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.filtro-aplicar {
+  width: 100%;
+  height: 40px;
+  margin-top: 10px;
+}
+
+/* ----- Resultados ----- */
+.resultados {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.resultados-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.resultados-orden {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resultados-orden select {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d9ddd0;
+  border-radius: 999px;
+  background: var(--color-superficie);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip {
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primario-oscuro);
+  color: #fff;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chips-limpiar {
+  border: 0;
+  background: transparent;
+  color: var(--color-oferta);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.grilla-cargando {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.sin-resultados {
+  text-align: center;
+  padding: 48px 16px;
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.sin-resultados h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
