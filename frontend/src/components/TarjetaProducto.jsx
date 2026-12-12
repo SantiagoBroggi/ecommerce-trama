@@ -1,0 +1,64 @@
+import { useState } from "react";
+import { Link } from "react-router";
+
+import { formatearPrecio } from "../utils/formato";
+import { IconoCorazon, IconoRemera } from "./Iconos";
+import "./TarjetaProducto.css";
+
+const FONDOS = ["#dde3d3", "#e9e4da", "#d9dee3", "#ede3d9", "#e2e6dc", "#e4e0d6"];
+
+function TarjetaProducto({ producto }) {
+  const [favorito, setFavorito] = useState(false);
+
+  const { id, nombre, precio, precio_anterior, imagen_url, categoria } = producto;
+  const descuento = precio_anterior ? Math.round((1 - precio / precio_anterior) * 100) : 0;
+  const fondo = FONDOS[id % FONDOS.length];
+
+  return (
+    <article className="tarjeta">
+      <div className="tarjeta-imagen-contenedor">
+        <Link
+          to={`/producto/${id}`}
+          className="tarjeta-imagen"
+          style={{ background: fondo }}
+          aria-label={`Ver ${nombre}`}
+        >
+          {imagen_url ? <img src={imagen_url} alt={nombre} /> : <IconoRemera tamano={72} />}
+        </Link>
+
+        {descuento > 0 && <span className="tarjeta-descuento">-{descuento}%</span>}
+
+        <button
+          type="button"
+          className="tarjeta-favorito"
+          aria-label={favorito ? "Quitar de favoritos" : "Agregar a favoritos"}
+          aria-pressed={favorito}
+          onClick={() => setFavorito(!favorito)}
+        >
+          <IconoCorazon lleno={favorito} tamano={20} />
+        </button>
+      </div>
+
+      <div className="tarjeta-cuerpo">
+        <span className="tarjeta-categoria">{categoria.nombre}</span>
+        <Link to={`/producto/${id}`} className="tarjeta-nombre">
+          {nombre}
+        </Link>
+
+        <div className="tarjeta-precios">
+          <span className="precio">{formatearPrecio(precio)}</span>
+          {precio_anterior && (
+            <s className="tarjeta-precio-anterior">{formatearPrecio(precio_anterior)}</s>
+          )}
+        </div>
+        <span className="tarjeta-cuotas">6 cuotas sin interés de {formatearPrecio(precio / 6)}</span>
+
+        <Link to={`/producto/${id}`} className="btn btn-primario tarjeta-boton">
+          Elegir talle
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+export default TarjetaProducto;

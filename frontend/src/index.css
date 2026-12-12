@@ -121,3 +121,16 @@ select {
   padding-bottom: 64px;
   min-height: 60vh;
 }
+
+.grilla-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.mensaje-error {
+  background: #fbeae5;
+  color: #8a2a12;
+  border-radius: var(--radio-chico);
+  padding: 14px 16px;
+}
