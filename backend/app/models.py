@@ -63,6 +63,38 @@ class Favorito(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
+class Pedido(Base):
+    __tablename__ = "pedidos"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id"))
+    estado: Mapped[str] = mapped_column(String(20), default="pendiente")
+    total: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    costo_envio: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=Decimal("0"))
+    direccion_envio: Mapped[str] = mapped_column(String(255))
+    mp_order_id: Mapped[str | None] = mapped_column(String(50), unique=True)
+    mp_payment_id: Mapped[str | None] = mapped_column(String(50))
+    creado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    items: Mapped[list["PedidoItem"]] = relationship(
+        back_populates="pedido", cascade="all, delete-orphan"
+    )
+
+
+class PedidoItem(Base):
+    __tablename__ = "pedido_items"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    pedido_id: Mapped[int] = mapped_column(ForeignKey("pedidos.id"))
+    variante_id: Mapped[int] = mapped_column(ForeignKey("variantes.id"))
+    cantidad: Mapped[int]
+    precio_unitario: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+
+    pedido: Mapped["Pedido"] = relationship(back_populates="items")
+    variante: Mapped["Variante"] = relationship()
+
 "-----------------------------------------------------------------------------------------"
 
 "El código de este archivo es muy importante porque representa una parte fundamental de cualquier sistema comercial: la administración de categorías, productos y variantes."

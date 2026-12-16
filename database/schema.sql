@@ -53,8 +53,10 @@ CREATE TABLE pedidos(
     estado             VARCHAR(20) NOT NULL DEFAULT 'pendiente'
                        CHECK (estado IN ('pendiente', 'pagado', 'enviado', 'cancelado')),
     total              NUMERIC(12, 2) NOT NULL CHECK (total >= 0),
+    costo_envio     NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (costo_envio >= 0),
     direccion_envio    VARCHAR(255) NOT NULL,
     mp_payment_id      VARCHAR(50),
+    mp_order_id     VARCHAR(50)   UNIQUE,
     creado_en          TIMESTAMPTZ NOT NULL DEFAULT NOW() 
 );
 
