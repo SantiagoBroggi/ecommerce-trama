@@ -2,6 +2,7 @@
 "Gestiona la configuración del proyecto"
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from decimal import Decimal
 
 class Settings(BaseSettings):
     database_url: str
@@ -10,6 +11,9 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     mp_access_token: str
+    
+    envio_gratis_desde: Decimal = Decimal("80000")
+    costo_envio: Decimal = Decimal("5999")
 
     model_config = SettingsConfigDict(env_file=".env")
 

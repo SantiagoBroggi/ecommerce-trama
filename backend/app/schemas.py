@@ -1,6 +1,7 @@
 "Este archivo describe cómo le mostramos el dato al frontend"
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from datetime import datetime
 
 class CategoriaOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -55,3 +56,53 @@ class UsuarioOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str
+
+# ----- Pedidos: lo que entra -----
+
+class ItemPedidoCrear(BaseModel):
+    variante_id: int
+    cantidad: int = Field(ge=1, le=20)
+
+
+class PedidoCrear(BaseModel):
+    items: list[ItemPedidoCrear] = Field(min_length=1, max_length=50)
+    direccion_envio: str = Field(min_length=5, max_length=255)
+
+
+# ----- Pedidos: lo que sale -----
+
+class ProductoResumenOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    nombre: str
+
+
+class VarianteDetalleOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    talle: str
+    color: str
+    producto: ProductoResumenOut
+
+
+class PedidoItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    cantidad: int
+    precio_unitario: float
+    variante: VarianteDetalleOut
+
+
+class PedidoOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    estado: str
+    total: float
+    costo_envio: float
+    direccion_envio: str
+    creado_en: datetime
+    items: list[PedidoItemOut]    

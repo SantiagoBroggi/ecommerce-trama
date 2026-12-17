@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.routers import admin, auth, categorias, favoritos, productos
+from app.routers import admin, auth, categorias, favoritos, pedidos, productos
+
 
 app = FastAPI(title="TRAMA API")
 
@@ -18,6 +20,7 @@ app.include_router(categorias.router)
 app.include_router(productos.router)
 app.include_router(favoritos.router)
 app.include_router(admin.router)
+app.include_router(pedidos.router)
 
 
 
