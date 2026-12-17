@@ -106,3 +106,6 @@ class PedidoOut(BaseModel):
     direccion_envio: str
     creado_en: datetime
     items: list[PedidoItemOut]    
+
+class PagoOut(BaseModel):
+    checkout_url: str

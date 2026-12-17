@@ -1,4 +1,5 @@
 from decimal import Decimal
+import logging
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
@@ -9,8 +10,12 @@ from app.database import get_db
 from app.dependencies import UsuarioActual
 from app.models import Pedido, PedidoItem, Variante
 from app.schemas import PedidoCrear, PedidoOut
+from app.mercadopago import ErrorMercadoPago, crear_order
+from app.schemas import PagoOut, PedidoCrear, PedidoOut
+
 
 router = APIRouter(prefix="/pedidos", tags=["Pedidos"])
+logger = logging.getLogger(__name__)
 
 
 def buscar_pedido(db: Session, pedido_id: int, usuario_id: int) -> Pedido | None:
@@ -99,3 +104,29 @@ def obtener_pedido(pedido_id: int, usuario: UsuarioActual, db: Session = Depends
     if pedido is None:
         raise HTTPException(status_code=404, detail="Pedido no encontrado")
     return pedido
+
+@router.post("/{pedido_id}/pago", response_model=PagoOut)
+def iniciar_pago(pedido_id: int, usuario: UsuarioActual, db: Session = Depends(get_db)):
+    pedido = buscar_pedido(db, pedido_id, usuario.id)
+    if pedido is None:
+        raise HTTPException(status_code=404, detail="Pedido no encontrado")
+
+    if pedido.estado != "pendiente":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Este pedido ya no está pendiente de pago",
+        )
+
+    try:
+        order = crear_order(pedido)
+    except ErrorMercadoPago as error:
+        logger.error("Error de Mercado Pago en el pedido %s: %s", pedido.id, error)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="No pudimos iniciar el pago. Probá de nuevo en unos minutos.",
+        )
+
+    pedido.mp_order_id = order["id"]
+    db.commit()
+
+    return {"checkout_url": order["checkout_url"]}

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     mp_access_token: str
+    frontend_url: str = "http://localhost:5173"
     
     envio_gratis_desde: Decimal = Decimal("80000")
     costo_envio: Decimal = Decimal("5999")
