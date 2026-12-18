@@ -73,6 +73,21 @@ def crear_order(pedido: Pedido) -> dict:
 
     return respuesta.json()
 
+def obtener_order(order_id: str) -> dict:
+    try:
+        respuesta = httpx.get(
+            f"{MP_API}/v1/orders/{order_id}",
+            headers={"Authorization": f"Bearer {settings.mp_access_token}"},
+            timeout=15,
+        )
+    except httpx.HTTPError as error:
+        raise ErrorMercadoPago("No hubo respuesta de Mercado Pago") from error
+
+    if respuesta.status_code != 200:
+        raise ErrorMercadoPago(f"Mercado Pago respondió {respuesta.status_code}: {respuesta.text[:300]}")
+
+    return respuesta.json()
+
 def firma_valida(x_signature: str | None, x_request_id: str | None, data_id: str | None) -> bool:
     if not x_signature:
         return False
