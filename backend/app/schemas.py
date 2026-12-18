@@ -3,6 +3,10 @@
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from datetime import datetime
 
+from decimal import Decimal
+
+from pydantic import model_validator
+
 class CategoriaOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -44,7 +48,6 @@ class UsuarioCrear(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
 
-
 class UsuarioOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -63,11 +66,9 @@ class ItemPedidoCrear(BaseModel):
     variante_id: int
     cantidad: int = Field(ge=1, le=20)
 
-
 class PedidoCrear(BaseModel):
     items: list[ItemPedidoCrear] = Field(min_length=1, max_length=50)
     direccion_envio: str = Field(min_length=5, max_length=255)
-
 
 # ----- Pedidos: lo que sale -----
 
@@ -77,7 +78,6 @@ class ProductoResumenOut(BaseModel):
     id: int
     nombre: str
 
-
 class VarianteDetalleOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -86,7 +86,6 @@ class VarianteDetalleOut(BaseModel):
     color: str
     producto: ProductoResumenOut
 
-
 class PedidoItemOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -94,7 +93,6 @@ class PedidoItemOut(BaseModel):
     cantidad: int
     precio_unitario: float
     variante: VarianteDetalleOut
-
 
 class PedidoOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -109,3 +107,34 @@ class PedidoOut(BaseModel):
 
 class PagoOut(BaseModel):
     checkout_url: str
+
+# ----- Administración de productos -----
+
+class ProductoAdminCrear(BaseModel):
+    categoria_id: int
+    nombre: str = Field(min_length=2, max_length=150)
+    descripcion: str | None = Field(default=None, max_length=2000)
+    precio: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
+    precio_anterior: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
+    imagen_url: str | None = Field(default=None, max_length=500)
+    activo: bool = True
+
+    @model_validator(mode="after")
+    def revisar_precio_anterior(self):
+        if self.precio_anterior is not None and self.precio_anterior <= self.precio:
+            raise ValueError("El precio anterior tiene que ser mayor que el precio actual")
+        return self
+
+
+class ProductoAdminEditar(BaseModel):
+    categoria_id: int | None = None
+    nombre: str | None = Field(default=None, min_length=2, max_length=150)
+    descripcion: str | None = Field(default=None, max_length=2000)
+    precio: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
+    precio_anterior: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
+    imagen_url: str | None = Field(default=None, max_length=500)
+    activo: bool | None = None
+
+
+class ProductoAdminOut(ProductoDetalleOut):
+    activo: bool
