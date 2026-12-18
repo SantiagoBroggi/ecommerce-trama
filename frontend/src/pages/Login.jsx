@@ -27,6 +27,7 @@ function Login() {
         <p className="texto-suave">{usuario.email}</p>
         <div className="cuenta-acciones">
           <Link to="/favoritos" className="btn btn-primario">Mis favoritos</Link>
+          <Link to="/pedidos" className="btn btn-primario">Mis pedidos</Link>
           <button type="button" className="btn btn-secundario" onClick={cerrarSesion}>
             Cerrar sesión
           </button>

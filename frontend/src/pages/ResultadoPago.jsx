@@ -137,6 +137,7 @@ function ResultadoPago() {
               {reintentando ? "Conectando con Mercado Pago…" : "Intentar el pago de nuevo"}
             </button>
           )}
+          <Link to="/pedidos" className="btn btn-secundario">Ver mis pedidos</Link>
           <Link to="/tienda" className="btn btn-secundario">Seguir comprando</Link>
         </div>
       </div>

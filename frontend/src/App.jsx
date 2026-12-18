@@ -11,6 +11,7 @@ import Tienda from "./pages/Tienda";
 import Favoritos from "./pages/Favoritos";
 import Checkout from "./pages/Checkout";
 import ResultadoPago from "./pages/ResultadoPago";
+import MisPedidos from "./pages/MisPedidos";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           <Route path="*" element={<NoEncontrada />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/pago/resultado" element={<ResultadoPago />} />
+          <Route path="/pedidos" element={<MisPedidos />} />
         </Routes>
       </main>
 
