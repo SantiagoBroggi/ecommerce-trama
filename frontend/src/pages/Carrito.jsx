@@ -108,9 +108,6 @@ function Carrito() {
           </div>
           <p className="texto-suave resumen-cuotas">o 6 cuotas sin interés de {formatearPrecio(total / 6)}</p>
 
-          <button type="button" className="btn resumen-pagar" disabled>
-            Pagar con Mercado Pago
-          </button>
           <Link to="/checkout" className="btn resumen-pagar">
             Continuar compra
           </Link>
