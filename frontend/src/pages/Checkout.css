@@ -1,0 +1,112 @@
+.checkout h1 {
+  font-size: 36px;
+  margin-bottom: 28px;
+}
+
+.checkout h2 {
+  font-size: 20px;
+}
+
+.checkout-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.checkout-form,
+.checkout-resumen {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checkout-form {
+  flex: 999 1 420px;
+}
+
+.checkout-resumen {
+  flex: 1 1 300px;
+}
+
+.checkout-form label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.checkout-form input {
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d9ddd0;
+  border-radius: var(--radio-chico);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.checkout-form input:disabled {
+  background: var(--color-fondo);
+  color: var(--color-texto-suave);
+}
+
+.checkout-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.checkout-form .mensaje-error p {
+  margin: 0 0 6px;
+}
+
+.checkout-form .mensaje-error a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.checkout-pagar {
+  height: 52px;
+  background: #0a6fa8;
+  color: #fff;
+}
+
+.checkout-pagar:hover:not(:disabled) {
+  background: #085a88;
+}
+
+.checkout-nota {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.checkout-resumen ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.checkout-resumen li,
+.checkout-linea {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.checkout-total {
+  border-top: 1px solid var(--color-borde);
+  padding-top: 14px;
+  font-size: 18px;
+  font-weight: 800;
+}

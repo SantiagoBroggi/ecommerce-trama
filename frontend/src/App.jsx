@@ -9,6 +9,7 @@ import NoEncontrada from "./pages/NoEncontrada";
 import Producto from "./pages/Producto";
 import Tienda from "./pages/Tienda";
 import Favoritos from "./pages/Favoritos";
+import Checkout from "./pages/Checkout";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/favoritos" element={<Favoritos />} />
           <Route path="*" element={<NoEncontrada />} />
+          <Route path="/checkout" element={<Checkout />} />
         </Routes>
       </main>
 

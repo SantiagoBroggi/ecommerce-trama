@@ -4,9 +4,7 @@ import { IconoBasura, IconoRemera } from "../components/Iconos";
 import { useCarrito } from "../context/CarritoContext";
 import { formatearPrecio } from "../utils/formato";
 import "./Carrito.css";
-
-const ENVIO_GRATIS_DESDE = 80000;
-const COSTO_ENVIO = 5999;
+import { ENVIO_GRATIS_DESDE, calcularEnvio } from "../utils/envio";
 
 function Carrito() {
   const { items, cambiarCantidad, quitar, vaciar, cantidadTotal, subtotal } = useCarrito();
@@ -21,8 +19,8 @@ function Carrito() {
     );
   }
 
-  const envioGratis = subtotal >= ENVIO_GRATIS_DESDE;
-  const envio = envioGratis ? 0 : COSTO_ENVIO;
+  const envio = calcularEnvio(subtotal);
+  const envioGratis = envio === 0;
   const total = subtotal + envio;
 
   return (
@@ -113,7 +111,9 @@ function Carrito() {
           <button type="button" className="btn resumen-pagar" disabled>
             Pagar con Mercado Pago
           </button>
-          <p className="texto-suave resumen-nota">El pago lo conectamos en la Etapa 5.</p>
+          <Link to="/checkout" className="btn resumen-pagar">
+            Continuar compra
+          </Link>
         </aside>
       </div>
     </div>
