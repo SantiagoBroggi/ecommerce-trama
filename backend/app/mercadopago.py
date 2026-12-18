@@ -6,6 +6,9 @@ import httpx
 from app.config import settings
 from app.models import Pedido
 
+import hashlib
+import hmac
+
 MP_API = "https://api.mercadopago.com"
 
 # Un "espacio de nombres" fijo para generar claves de idempotencia
@@ -69,3 +72,39 @@ def crear_order(pedido: Pedido) -> dict:
         raise ErrorMercadoPago(f"Mercado Pago respondió {respuesta.status_code}: {respuesta.text[:300]}")
 
     return respuesta.json()
+
+def firma_valida(x_signature: str | None, x_request_id: str | None, data_id: str | None) -> bool:
+    if not x_signature:
+        return False
+
+    # "ts=1742505638683,v1=ced36a..." -> {"ts": "1742505638683", "v1": "ced36a..."}
+    partes = {}
+    for parte in x_signature.split(","):
+        if "=" in parte:
+            clave, valor = parte.strip().split("=", 1)
+            partes[clave] = valor
+
+    ts = partes.get("ts")
+    recibido = partes.get("v1")
+    if not ts or not recibido:
+        return False
+
+    def calcular(id_para_manifest: str | None) -> str:
+        manifest = ""
+        if id_para_manifest:
+            manifest += f"id:{id_para_manifest};"
+        if x_request_id:
+            manifest += f"request-id:{x_request_id};"
+        manifest += f"ts:{ts};"
+        return hmac.new(
+            settings.mp_webhook_secret.encode(),
+            manifest.encode(),
+            hashlib.sha256,
+        ).hexdigest()
+
+    # La documentación pide el data.id en minúsculas, pero el simulador del panel
+    # firma con el id tal como llega. Aceptamos las dos formas: ambas necesitan
+    # el secreto, así que la seguridad es la misma.
+    candidatos = {data_id, data_id.lower()} if data_id else {None}
+    return any(hmac.compare_digest(calcular(c), recibido) for c in candidatos)
+

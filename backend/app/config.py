@@ -18,6 +18,8 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env")
 
+    mp_webhook_secret: str
+
 settings = Settings()
 
 "Settings busca una variable llamada DATABASE_URL en el archivo .env"

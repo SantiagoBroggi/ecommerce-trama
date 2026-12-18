@@ -2,8 +2,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import admin, auth, categorias, favoritos, productos
-from app.routers import admin, auth, categorias, favoritos, pedidos, productos
+from app.routers import admin, auth, categorias, favoritos, pedidos, productos, webhooks
+
+import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(name)s: %(message)s")
 
 
 app = FastAPI(title="TRAMA API")
@@ -21,7 +23,7 @@ app.include_router(productos.router)
 app.include_router(favoritos.router)
 app.include_router(admin.router)
 app.include_router(pedidos.router)
-
+app.include_router(webhooks.router)
 
 
 @app.get("/", tags=["Inicio"])
