@@ -6,7 +6,7 @@ import { useSesion } from "../context/SesionContext";
 import { formatearFecha, formatearPrecio } from "../utils/formato";
 import "./MisPedidos.css";
 
-const ESTADOS = {
+export const ESTADOS_PEDIDO = {
   pendiente: "Pendiente de pago",
   pagado: "Pagado",
   enviado: "Enviado",
@@ -69,7 +69,7 @@ function MisPedidos() {
                 <span className="texto-suave">{formatearFecha(pedido.creado_en)}</span>
               </div>
               <span className={`pedido-estado pedido-estado-${pedido.estado}`}>
-                {ESTADOS[pedido.estado] ?? pedido.estado}
+                {ESTADOS_PEDIDO[pedido.estado] ?? pedido.estado}
               </span>
             </header>
 

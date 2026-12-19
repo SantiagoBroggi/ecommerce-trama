@@ -33,6 +33,7 @@ function Header() {
         <nav className="header-nav">
           <NavLink to="/" end>Inicio</NavLink>
           <NavLink to="/tienda">Tienda</NavLink>
+          {usuario?.es_admin && <NavLink to="/admin">Panel</NavLink>}
         </nav>
 
         <form className="header-buscador" role="search" onSubmit={buscar}>

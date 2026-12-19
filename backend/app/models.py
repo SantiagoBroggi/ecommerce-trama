@@ -82,6 +82,8 @@ class Pedido(Base):
         back_populates="pedido", cascade="all, delete-orphan"
     )
 
+    usuario: Mapped["Usuario"] = relationship()
+
 
 class PedidoItem(Base):
     __tablename__ = "pedido_items"
@@ -93,7 +95,6 @@ class PedidoItem(Base):
     precio_unitario: Mapped[Decimal] = mapped_column(Numeric(12, 2))
 
     pedido: Mapped["Pedido"] = relationship(back_populates="items")
-    usuario: Mapped["Usuario"] = relationship()
     variante: Mapped["Variante"] = relationship()
 
 "-----------------------------------------------------------------------------------------"

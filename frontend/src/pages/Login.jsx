@@ -28,6 +28,9 @@ function Login() {
         <div className="cuenta-acciones">
           <Link to="/favoritos" className="btn btn-primario">Mis favoritos</Link>
           <Link to="/pedidos" className="btn btn-primario">Mis pedidos</Link>
+          {usuario.es_admin && (
+            <Link to="/admin" className="btn btn-primario">Panel de administración</Link>
+          )}
           <button type="button" className="btn btn-secundario" onClick={cerrarSesion}>
             Cerrar sesión
           </button>

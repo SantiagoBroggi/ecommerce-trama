@@ -12,6 +12,11 @@ import Favoritos from "./pages/Favoritos";
 import Checkout from "./pages/Checkout";
 import ResultadoPago from "./pages/ResultadoPago";
 import MisPedidos from "./pages/MisPedidos";
+import RutaAdmin from "./components/RutaAdmin";
+import AdminInicio from "./pages/admin/AdminInicio";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminPedidos from "./pages/admin/AdminPedidos";
+import AdminProductos from "./pages/admin/AdminProductos";
 
 function App() {
   return (
@@ -26,10 +31,17 @@ function App() {
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/login" element={<Login />} />
           <Route path="/favoritos" element={<Favoritos />} />
-          <Route path="*" element={<NoEncontrada />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/pago/resultado" element={<ResultadoPago />} />
           <Route path="/pedidos" element={<MisPedidos />} />
+
+          <Route path="/admin" element={<RutaAdmin><AdminLayout /></RutaAdmin>}>
+            <Route index element={<AdminInicio />} />
+            <Route path="productos" element={<AdminProductos />} />
+            <Route path="pedidos" element={<AdminPedidos />} />
+          </Route>
+
+          <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </main>
 

@@ -13,7 +13,12 @@ export async function pedir(ruta, { token, headers, ...opciones } = {}) {
     let mensaje = `Error ${respuesta.status}`;
     try {
       const datos = await respuesta.json();
-      if (typeof datos.detail === "string") mensaje = datos.detail;
+      if (typeof datos.detail === "string") {
+        mensaje = datos.detail;
+      } else if (Array.isArray(datos.detail)) {
+        // Errores de validación de Pydantic: una lista con un mensaje por campo
+        mensaje = datos.detail.map((e) => e.msg.replace(/^Value error, /, "")).join(". ");
+      }
     } catch {
       // La respuesta no era JSON: nos quedamos con el mensaje genérico
     }

@@ -1,0 +1,153 @@
+.admin {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ----- Menú ----- */
+.admin-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 16px;
+}
+
+.admin-menu-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-texto-suave);
+  padding: 4px 12px 8px;
+}
+
+.admin-menu a {
+  padding: 10px 12px;
+  border-radius: var(--radio-chico);
+  font-weight: 600;
+}
+
+.admin-menu a:hover {
+  background: var(--color-fondo);
+}
+
+.admin-menu a.active {
+  background: var(--color-tinte);
+  color: var(--color-primario-oscuro);
+}
+
+.admin-menu .admin-menu-volver {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-borde);
+  border-radius: 0;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+}
+
+.admin-contenido {
+  min-width: 0;
+}
+
+/* ----- Tarjetas de números ----- */
+.admin-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.admin-tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+a.admin-tarjeta:hover {
+  border-color: var(--color-primario);
+}
+
+.admin-tarjeta-titulo {
+  font-size: 14px;
+  color: var(--color-texto-suave);
+}
+
+.admin-tarjeta-valor {
+  font-family: var(--fuente-titulos);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.admin-tarjeta-detalle {
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+/* ----- Tablas ----- */
+.admin-seccion-titulo {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.admin-tabla-marco {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow-x: auto;
+}
+
+.admin-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-tabla th,
+.admin-tabla td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-borde);
+  white-space: nowrap;
+}
+
+.admin-tabla th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-texto-suave);
+  background: var(--color-fondo);
+}
+
+.admin-tabla tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ----- Pantallas chicas ----- */
+@media (max-width: 800px) {
+  .admin {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .admin-menu-titulo {
+    width: 100%;
+  }
+
+  .admin-menu .admin-menu-volver {
+    margin-top: 0;
+    padding-top: 10px;
+    border-top: 0;
+  }
+}
