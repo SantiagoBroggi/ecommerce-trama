@@ -1,11 +1,9 @@
 "Este archivo describe cómo le mostramos el dato al frontend"
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 from datetime import datetime
 
 from decimal import Decimal
-
-from pydantic import model_validator
 
 class CategoriaOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -125,7 +123,6 @@ class ProductoAdminCrear(BaseModel):
             raise ValueError("El precio anterior tiene que ser mayor que el precio actual")
         return self
 
-
 class ProductoAdminEditar(BaseModel):
     categoria_id: int | None = None
     nombre: str | None = Field(default=None, min_length=2, max_length=150)
@@ -135,6 +132,44 @@ class ProductoAdminEditar(BaseModel):
     imagen_url: str | None = Field(default=None, max_length=500)
     activo: bool | None = None
 
-
 class ProductoAdminOut(ProductoDetalleOut):
     activo: bool
+
+# ----- Administración de variantes -----
+
+class VarianteAdminCrear(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    talle: str = Field(min_length=1, max_length=10)
+    color: str = Field(min_length=2, max_length=30)
+    stock: int = Field(default=0, ge=0, le=100_000)
+
+    @field_validator("talle")
+    @classmethod
+    def talle_en_mayusculas(cls, valor):
+        return valor.upper()
+
+
+class VarianteAdminEditar(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    talle: str | None = Field(default=None, min_length=1, max_length=10)
+    color: str | None = Field(default=None, min_length=2, max_length=30)
+    stock: int | None = Field(default=None, ge=0, le=100_000)
+
+    @field_validator("talle")
+    @classmethod
+    def talle_en_mayusculas(cls, valor):
+        return valor.upper() if valor is not None else valor
+
+
+class AjusteStock(BaseModel):
+    cantidad: int = Field(ge=-100_000, le=100_000)
+
+    @field_validator("cantidad")
+    @classmethod
+    def distinta_de_cero(cls, valor):
+        if valor == 0:
+            raise ValueError("La cantidad no puede ser 0")
+        return valor
+
