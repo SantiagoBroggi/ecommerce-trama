@@ -2,8 +2,8 @@
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 from datetime import datetime
-
 from decimal import Decimal
+from typing import Literal
 
 class CategoriaOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -149,7 +149,6 @@ class VarianteAdminCrear(BaseModel):
     def talle_en_mayusculas(cls, valor):
         return valor.upper()
 
-
 class VarianteAdminEditar(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -162,7 +161,6 @@ class VarianteAdminEditar(BaseModel):
     def talle_en_mayusculas(cls, valor):
         return valor.upper() if valor is not None else valor
 
-
 class AjusteStock(BaseModel):
     cantidad: int = Field(ge=-100_000, le=100_000)
 
@@ -172,4 +170,25 @@ class AjusteStock(BaseModel):
         if valor == 0:
             raise ValueError("La cantidad no puede ser 0")
         return valor
+
+
+# ----- Administración de pedidos -----
+
+EstadoPedido = Literal["pendiente", "pagado", "enviado", "cancelado"]
+
+class UsuarioResumenOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    nombre: str
+    email: str
+
+class PedidoAdminOut(PedidoOut):
+    usuario: UsuarioResumenOut
+    mp_order_id: str | None
+    mp_payment_id: str | None
+
+class CambioEstadoPedido(BaseModel):
+    desde: EstadoPedido
+    hasta: Literal["enviado", "cancelado"]
 

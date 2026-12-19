@@ -9,9 +9,9 @@ from app.config import settings
 from app.database import get_db
 from app.dependencies import UsuarioActual
 from app.models import Pedido, PedidoItem, Variante
-from app.schemas import PedidoCrear, PedidoOut
+from app.schemas import PedidoCrear, PedidoOut, PagoOut
 from app.mercadopago import ErrorMercadoPago, crear_order
-from app.schemas import PagoOut, PedidoCrear, PedidoOut
+
 
 
 router = APIRouter(prefix="/pedidos", tags=["Pedidos"])

@@ -5,9 +5,12 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.database import get_db
 from app.dependencies import get_admin
-from app.models import Categoria, PedidoItem, Producto, Usuario, Variante
+from app.models import Categoria, Pedido, PedidoItem, Producto, Usuario, Variante
 from app.schemas import (
     AjusteStock,
+    CambioEstadoPedido,
+    EstadoPedido,
+    PedidoAdminOut,
     ProductoAdminCrear,
     ProductoAdminEditar,
     ProductoAdminOut,
@@ -17,11 +20,15 @@ from app.schemas import (
     VarianteOut,
 )
 
+import logging
+
 router = APIRouter(
     prefix="/admin",
     tags=["Administración"],
     dependencies=[Depends(get_admin)],
 )
+
+logger = logging.getLogger(__name__)
 
 
 def buscar_producto(db: Session, producto_id: int) -> Producto:
@@ -212,3 +219,69 @@ def borrar_variante(variante_id: int, db: Session = Depends(get_db)):
 
     db.delete(variante)
     guardar(db)
+
+# ----- Pedidos -----
+
+TRANSICIONES = {
+    "pendiente": {"cancelado"},
+    "pagado": {"enviado", "cancelado"},
+    "enviado": set(),
+    "cancelado": set(),
+}
+
+OPCIONES_PEDIDO = (
+    selectinload(Pedido.usuario),
+    selectinload(Pedido.items).selectinload(PedidoItem.variante).selectinload(Variante.producto),
+)
+
+
+def devolver_stock(db: Session, pedido: Pedido) -> None:
+    ids = [item.variante_id for item in pedido.items]
+    variantes = db.scalars(
+        select(Variante).where(Variante.id.in_(ids)).order_by(Variante.id).with_for_update()
+    ).all()
+    por_id = {variante.id: variante for variante in variantes}
+
+    for item in pedido.items:
+        por_id[item.variante_id].stock += item.cantidad
+
+
+@router.get("/pedidos", response_model=list[PedidoAdminOut])
+def listar_pedidos_admin(estado: EstadoPedido | None = None, db: Session = Depends(get_db)):
+    consulta = select(Pedido).options(*OPCIONES_PEDIDO).order_by(Pedido.creado_en.desc())
+    if estado is not None:
+        consulta = consulta.where(Pedido.estado == estado)
+    return db.scalars(consulta).all()
+
+
+@router.patch("/pedidos/{pedido_id}/estado", response_model=PedidoAdminOut)
+def cambiar_estado_pedido(pedido_id: int, datos: CambioEstadoPedido, db: Session = Depends(get_db)):
+    # Bloqueamos el pedido: si el webhook lo está tocando, esperamos a que termine
+    pedido = db.scalars(select(Pedido).where(Pedido.id == pedido_id).with_for_update()).first()
+    if pedido is None:
+        raise HTTPException(status_code=404, detail="Pedido no encontrado")
+
+    # ¿Cambió mientras el administrador lo miraba?
+    if pedido.estado != datos.desde:
+        raise HTTPException(
+            status_code=409,
+            detail=f"El pedido cambió mientras lo mirabas: ahora está '{pedido.estado}'. Recargá la página.",
+        )
+
+    if datos.hasta not in TRANSICIONES.get(pedido.estado, set()):
+        raise HTTPException(
+            status_code=409,
+            detail=f"Un pedido '{pedido.estado}' no puede pasar a '{datos.hasta}'",
+        )
+
+    if pedido.estado == "pagado" and datos.hasta == "cancelado":
+        devolver_stock(db, pedido)
+        logger.warning(
+            "Pedido %s cancelado después de pagarse: devolvé el dinero desde Mercado Pago (pago %s)",
+            pedido.id, pedido.mp_payment_id,
+        )
+
+    pedido.estado = datos.hasta
+    guardar(db)
+
+    return db.scalars(select(Pedido).where(Pedido.id == pedido_id).options(*OPCIONES_PEDIDO)).one()

@@ -34,7 +34,13 @@ def procesar_order(db: Session, order_id: str) -> None:
 
     # 3. Idempotencia: si ya lo procesamos, no hacemos nada
     if pedido.estado != "pendiente":
-        logger.info("Pedido %s ya estaba '%s': aviso ignorado", pedido.id, pedido.estado)
+        if pedido.estado == "cancelado" and order.get("status") == "processed":
+            logger.error(
+                "Llegó un pago para el pedido %s, que está CANCELADO: devolvé el dinero desde Mercado Pago",
+                pedido.id,
+            )
+        else:
+            logger.info("Pedido %s ya estaba '%s': aviso ignorado", pedido.id, pedido.estado)
         return
 
     # 4. ¿Está pagada de verdad?
