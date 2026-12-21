@@ -37,8 +37,5 @@ def webhook_mercadopago(request: Request, db: Session = Depends(get_db)):
     except ErrorMercadoPago as error:
         logger.error("No se pudo consultar %s %s: %s", tipo, data_id, error)
         raise HTTPException(status_code=503, detail="No se pudo procesar el aviso")
-    except ErrorMercadoPago as error:
-        logger.error("No se pudo consultar %s %s: %s", tipo, data_id, error)
-        raise HTTPException(status_code=503, detail="No se pudo procesar el aviso")
 
     return {"recibido": True}

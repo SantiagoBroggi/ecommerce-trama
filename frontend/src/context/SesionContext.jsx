@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 import { iniciarSesion, obtenerYo, registrar } from "../api/auth";
+import { EVENTO_SESION_VENCIDA } from "../api/cliente";
 import { agregarFavorito, obtenerFavoritos, quitarFavorito } from "../api/favoritos";
 
 const SesionContext = createContext(null);
@@ -41,6 +42,17 @@ export function SesionProvider({ children }) {
       cancelado = true;
     };
   }, [token]);
+
+  // Si cualquier pedido a la API avisa que el token venció, cerramos la sesión
+  useEffect(() => {
+    function alVencerLaSesion() {
+      localStorage.removeItem(CLAVE);
+      setToken(null);
+    }
+
+    window.addEventListener(EVENTO_SESION_VENCIDA, alVencerLaSesion);
+    return () => window.removeEventListener(EVENTO_SESION_VENCIDA, alVencerLaSesion);
+  }, []);
 
   // ----- Sesión -----
   async function iniciar(email, password) {

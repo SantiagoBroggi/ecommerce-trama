@@ -1,5 +1,8 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
+// Evento que se dispara cuando el backend rechaza el token (venció o ya no es válido)
+export const EVENTO_SESION_VENCIDA = "trama:sesion-vencida";
+
 export async function pedir(ruta, { token, headers, ...opciones } = {}) {
   const respuesta = await fetch(`${API_URL}${ruta}`, {
     ...opciones,
@@ -10,6 +13,11 @@ export async function pedir(ruta, { token, headers, ...opciones } = {}) {
   });
 
   if (!respuesta.ok) {
+    // Si mandamos un token y el backend lo rechaza, avisamos a toda la app
+    if (respuesta.status === 401 && token) {
+      window.dispatchEvent(new Event(EVENTO_SESION_VENCIDA));
+    }
+
     let mensaje = `Error ${respuesta.status}`;
     try {
       const datos = await respuesta.json();

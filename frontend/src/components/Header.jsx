@@ -5,6 +5,8 @@ import { IconoBolsa, IconoBuscar, IconoCorazon, IconoUsuario } from "./Iconos";
 import { useSesion } from "../context/SesionContext";
 
 import { useCarrito } from "../context/CarritoContext";
+import { ENVIO_GRATIS_DESDE } from "../utils/envio";
+import { formatearPrecio } from "../utils/formato";
 
 import "./Header.css";
 
@@ -24,7 +26,7 @@ function Header() {
   return (
     <header className="header">
       <div className="header-aviso">
-        Envío gratis en compras desde $80.000 · Hasta 6 cuotas sin interés con Mercado Pago
+        Envío gratis en compras desde {formatearPrecio(ENVIO_GRATIS_DESDE)} · Hasta 6 cuotas sin interés con Mercado Pago
       </div>
 
       <div className="contenedor header-interior">

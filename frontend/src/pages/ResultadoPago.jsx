@@ -104,7 +104,7 @@ function ResultadoPago() {
   if (cargandoSesion) return <p className="texto-suave">Cargando…</p>;
 
   const pagado = pedido?.estado === "pagado";
-    const puedeReintentar = pedido?.estado === "pendiente" && clave !== "approved" && clave !== "pending";
+  const puedeReintentar = pedido?.estado === "pendiente" && clave !== "approved" && clave !== "pending";
 
   return (
     <div className="resultado">

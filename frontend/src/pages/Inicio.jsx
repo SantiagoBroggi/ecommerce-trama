@@ -4,10 +4,12 @@ import { Link } from "react-router";
 import { obtenerCategorias, obtenerProductos } from "../api/productos";
 import { IconoCambio, IconoCamion, IconoEscudo, IconoRemera, IconoTarjeta } from "../components/Iconos";
 import TarjetaProducto from "../components/TarjetaProducto";
+import { ENVIO_GRATIS_DESDE } from "../utils/envio";
+import { formatearPrecio } from "../utils/formato";
 import "./Inicio.css";
 
 const BENEFICIOS = [
-  { Icono: IconoCamion, titulo: "Envío gratis", texto: "En compras desde $80.000" },
+  { Icono: IconoCamion, titulo: "Envío gratis", texto: `En compras desde ${formatearPrecio(ENVIO_GRATIS_DESDE)}` },
   { Icono: IconoTarjeta, titulo: "Pagá con Mercado Pago", texto: "Hasta 6 cuotas sin interés" },
   { Icono: IconoCambio, titulo: "Cambios gratis", texto: "Tenés 30 días para cambiar" },
   { Icono: IconoEscudo, titulo: "Compra segura", texto: "Tus datos siempre protegidos" },
