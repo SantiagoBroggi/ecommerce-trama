@@ -5,6 +5,7 @@ import { useCarrito } from "../context/CarritoContext";
 import { formatearPrecio } from "../utils/formato";
 import "./Carrito.css";
 import { ENVIO_GRATIS_DESDE, calcularEnvio } from "../utils/envio";
+import ImagenProducto from "../components/ImagenProducto";
 
 function Carrito() {
   const { items, cambiarCantidad, quitar, vaciar, cantidadTotal, subtotal } = useCarrito();
@@ -32,7 +33,7 @@ function Carrito() {
           {items.map((item) => (
             <article key={item.varianteId} className="carrito-item">
               <Link to={`/producto/${item.productoId}`} className="carrito-item-imagen" aria-label={`Ver ${item.nombre}`}>
-                <IconoRemera tamano={40} />
+                <ImagenProducto src={item.imagenUrl} alt={item.nombre} tamanoIcono={40} />
               </Link>
 
               <div className="carrito-item-datos">

@@ -27,7 +27,7 @@ export function CarritoProvider({ children }) {
       if (existente) {
         return actuales.map((item) =>
           item.varianteId === variante.id
-            ? { ...item, cantidad: Math.min(item.cantidad + cantidad, variante.stock), stock: variante.stock }
+            ? { ...item, cantidad: Math.min(item.cantidad + cantidad, variante.stock), stock: variante.stock, imagenUrl: producto.imagen_url, }
             : item
         );
       }
@@ -39,6 +39,7 @@ export function CarritoProvider({ children }) {
           productoId: producto.id,
           nombre: producto.nombre,
           precio: producto.precio,
+          imagenUrl: producto.imagen_url,
           talle: variante.talle,
           color: variante.color,
           stock: variante.stock,
