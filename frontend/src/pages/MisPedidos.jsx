@@ -6,12 +6,7 @@ import { useSesion } from "../context/SesionContext";
 import { formatearFecha, formatearPrecio } from "../utils/formato";
 import "./MisPedidos.css";
 
-export const ESTADOS_PEDIDO = {
-  pendiente: "Pendiente de pago",
-  pagado: "Pagado",
-  enviado: "Enviado",
-  cancelado: "Cancelado",
-};
+import { ESTADOS_PEDIDO } from "../utils/pedidos";
 
 function MisPedidos() {
   const { usuario, token, cargando: cargandoSesion } = useSesion();

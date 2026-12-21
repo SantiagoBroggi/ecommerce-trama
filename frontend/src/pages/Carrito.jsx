@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { IconoBasura, IconoRemera } from "../components/Iconos";
+import { IconoBasura } from "../components/Iconos";
 import { useCarrito } from "../context/CarritoContext";
 import { formatearPrecio } from "../utils/formato";
 import "./Carrito.css";

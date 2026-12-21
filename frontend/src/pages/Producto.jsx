@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 
 import { obtenerProducto, obtenerProductos } from "../api/productos";
-import { IconoRemera } from "../components/Iconos";
+import ImagenProducto from "../components/ImagenProducto";
 import TarjetaProducto from "../components/TarjetaProducto";
 import { useCarrito } from "../context/CarritoContext";
 import { formatearPrecio } from "../utils/formato";
 import "./Producto.css";
-
-const ORDEN_TALLES = ["XS", "S", "M", "L", "XL", "XXL", "Único"];
+import { compararTalles } from "../utils/talles";
 
 const COLORES = {
   Negro: "#1c1c1c",
@@ -17,13 +16,6 @@ const COLORES = {
   "Verde oliva": "#6b7a3a",
   Azul: "#3c5a80",
 };
-
-function compararTalles(a, b) {
-  const posicionA = ORDEN_TALLES.indexOf(a);
-  const posicionB = ORDEN_TALLES.indexOf(b);
-  if (posicionA !== -1 && posicionB !== -1) return posicionA - posicionB;
-  return Number(a) - Number(b);
-}
 
 function Producto() {
   const { id } = useParams();
@@ -149,11 +141,7 @@ function Producto() {
       <div className="producto-layout">
         <div className="producto-imagen">
           {descuento > 0 && <span className="producto-descuento">-{descuento}%</span>}
-          {producto.imagen_url ? (
-            <img src={producto.imagen_url} alt={producto.nombre} />
-          ) : (
-            <IconoRemera tamano={200} />
-          )}
+          <ImagenProducto src={producto.imagen_url} alt={producto.nombre} tamanoIcono={200} />
         </div>
 
         <div className="producto-info">

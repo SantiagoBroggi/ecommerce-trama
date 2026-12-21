@@ -31,31 +31,6 @@
   font-size: 14px;
 }
 
-.pedido-estado {
-  font-size: 13px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #e8e9ec;
-  color: #3a4150;
-}
-
-.pedido-estado-pagado,
-.pedido-estado-enviado {
-  background: var(--color-tinte);
-  color: var(--color-primario-oscuro);
-}
-
-.pedido-estado-pendiente {
-  background: #fdf0d5;
-  color: #7a4a00;
-}
-
-.pedido-estado-cancelado {
-  background: #fbeae5;
-  color: #8a2a12;
-}
-
 .pedido-items {
   list-style: none;
   margin: 0;

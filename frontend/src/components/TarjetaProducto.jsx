@@ -2,8 +2,9 @@ import { Link, useLocation, useNavigate } from "react-router";
 
 import { useSesion } from "../context/SesionContext";
 import { formatearPrecio } from "../utils/formato";
-import { IconoCorazon, IconoRemera } from "./Iconos";
+import { IconoCorazon } from "./Iconos";
 import "./TarjetaProducto.css";
+import ImagenProducto from "./ImagenProducto";
 
 const FONDOS = ["#dde3d3", "#e9e4da", "#d9dee3", "#ede3d9", "#e2e6dc", "#e4e0d6"];
 
@@ -35,7 +36,7 @@ function TarjetaProducto({ producto }) {
           style={{ background: fondo }}
           aria-label={`Ver ${nombre}`}
         >
-          {imagen_url ? <img src={imagen_url} alt={nombre} /> : <IconoRemera tamano={72} />}
+          <ImagenProducto src={imagen_url} alt={nombre} />
         </Link>
 
         {descuento > 0 && <span className="tarjeta-descuento">-{descuento}%</span>}

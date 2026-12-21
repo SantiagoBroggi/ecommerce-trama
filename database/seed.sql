@@ -82,7 +82,7 @@ WHERE c.slug = 'calzado';
 
 -- Accesorios: talle único
 INSERT INTO variantes (producto_id, talle, color, stock)
-SELECT p.id, 'Único', col.color, floor(random() * 16)::int
+SELECT p.id, 'ÚNICO', col.color, floor(random() * 16)::int
 FROM productos p
 JOIN categorias c ON c.id = p.categoria_id
 CROSS JOIN (VALUES ('Negro'), ('Beige'), ('Verde oliva')) AS col(color)
