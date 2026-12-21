@@ -20,3 +20,12 @@ export function obtenerPedidos(token) {
 export function obtenerPedido(pedidoId, token) {
   return pedir(`/pedidos/${pedidoId}`, { token });
 }
+
+export function verificarPago(pedidoId, pagoId, token) {
+  return pedir(`/pedidos/${pedidoId}/verificar-pago`, {
+    method: "POST",
+    token,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pago_id: pagoId }),
+  });
+}

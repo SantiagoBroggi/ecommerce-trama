@@ -106,6 +106,9 @@ class PedidoOut(BaseModel):
 class PagoOut(BaseModel):
     checkout_url: str
 
+class VerificacionPago(BaseModel):
+    pago_id: str = Field(pattern=r"^\d{1,20}$")
+
 # ----- Administración de productos -----
 
 class ProductoAdminCrear(BaseModel):

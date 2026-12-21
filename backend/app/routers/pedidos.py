@@ -9,7 +9,8 @@ from app.config import settings
 from app.database import get_db
 from app.dependencies import UsuarioActual
 from app.models import Pedido, PedidoItem, Variante
-from app.schemas import PedidoCrear, PedidoOut, PagoOut
+from app.pagos import procesar_pago
+from app.schemas import PagoOut, PedidoCrear, PedidoOut, VerificacionPago
 from app.mercadopago import ErrorMercadoPago, crear_order
 
 
@@ -130,3 +131,20 @@ def iniciar_pago(pedido_id: int, usuario: UsuarioActual, db: Session = Depends(g
     db.commit()
 
     return {"checkout_url": order["checkout_url"]}
+
+@router.post("/{pedido_id}/verificar-pago", response_model=PedidoOut)
+def verificar_pago(
+    pedido_id: int, datos: VerificacionPago, usuario: UsuarioActual, db: Session = Depends(get_db)
+):
+    pedido = buscar_pedido(db, pedido_id, usuario.id)
+    if pedido is None:
+        raise HTTPException(status_code=404, detail="Pedido no encontrado")
+
+    if pedido.estado == "pendiente":
+        try:
+            procesar_pago(db, datos.pago_id, pedido_esperado=pedido.id)
+        except ErrorMercadoPago as error:
+            logger.error("No se pudo verificar el pago %s del pedido %s: %s", datos.pago_id, pedido.id, error)
+            raise HTTPException(status_code=502, detail="No pudimos verificar el pago. Probá en unos minutos.")
+
+    return buscar_pedido(db, pedido_id, usuario.id)

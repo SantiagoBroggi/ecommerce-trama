@@ -73,10 +73,10 @@ def crear_order(pedido: Pedido) -> dict:
 
     return respuesta.json()
 
-def obtener_order(order_id: str) -> dict:
+def _consultar(ruta: str) -> dict:
     try:
         respuesta = httpx.get(
-            f"{MP_API}/v1/orders/{order_id}",
+            f"{MP_API}{ruta}",
             headers={"Authorization": f"Bearer {settings.mp_access_token}"},
             timeout=15,
         )
@@ -87,6 +87,14 @@ def obtener_order(order_id: str) -> dict:
         raise ErrorMercadoPago(f"Mercado Pago respondió {respuesta.status_code}: {respuesta.text[:300]}")
 
     return respuesta.json()
+
+
+def obtener_order(order_id: str) -> dict:
+    return _consultar(f"/v1/orders/{order_id}")
+
+
+def obtener_pago(pago_id: str) -> dict:
+    return _consultar(f"/v1/payments/{pago_id}")
 
 def firma_valida(x_signature: str | None, x_request_id: str | None, data_id: str | None) -> bool:
     if not x_signature:

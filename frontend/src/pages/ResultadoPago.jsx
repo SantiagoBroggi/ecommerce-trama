@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
-import { iniciarPago, obtenerPedido } from "../api/pedidos";
+import { iniciarPago, obtenerPedido, verificarPago } from "../api/pedidos";
 import { useCarrito } from "../context/CarritoContext";
 import { useSesion } from "../context/SesionContext";
 import { formatearPrecio } from "../utils/formato";
@@ -35,6 +35,7 @@ function ResultadoPago() {
   const [searchParams] = useSearchParams();
   const estadoMp = searchParams.get("status") ?? searchParams.get("collection_status");
   const pedidoId = searchParams.get("external_reference");
+  const pagoId = searchParams.get("payment_id") ?? searchParams.get("collection_id");
 
   const { token, cargando: cargandoSesion } = useSesion();
   const { vaciar } = useCarrito();
@@ -63,7 +64,12 @@ function ResultadoPago() {
 
     async function consultar() {
       try {
-        const datos = await obtenerPedido(pedidoId, token);
+        // Si Mercado Pago dice que aprobó, le pedimos al backend que lo verifique él mismo
+        const datos =
+          estadoMp === "approved" && pagoId
+            ? await verificarPago(pedidoId, pagoId, token)
+            : await obtenerPedido(pedidoId, token);
+
         if (cancelado) return;
         setPedido(datos);
         intentos += 1;
@@ -81,7 +87,7 @@ function ResultadoPago() {
       cancelado = true;
       clearTimeout(temporizador);
     };
-  }, [token, pedidoId, estadoMp]);
+  }, [token, pedidoId, estadoMp, pagoId]);
 
   async function reintentarPago() {
     setReintentando(true);
