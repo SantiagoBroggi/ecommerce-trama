@@ -17,6 +17,7 @@ import AdminInicio from "./pages/admin/AdminInicio";
 import AdminLayout from "./pages/admin/AdminLayout";
 import AdminPedidos from "./pages/admin/AdminPedidos";
 import AdminProductos from "./pages/admin/AdminProductos";
+import ProductoForm from "./pages/admin/ProductoForm";
 
 function App() {
   return (
@@ -38,6 +39,8 @@ function App() {
           <Route path="/admin" element={<RutaAdmin><AdminLayout /></RutaAdmin>}>
             <Route index element={<AdminInicio />} />
             <Route path="productos" element={<AdminProductos />} />
+            <Route path="productos/nuevo" element={<ProductoForm />} />
+            <Route path="productos/:id" element={<ProductoForm />} />
             <Route path="pedidos" element={<AdminPedidos />} />
           </Route>
 

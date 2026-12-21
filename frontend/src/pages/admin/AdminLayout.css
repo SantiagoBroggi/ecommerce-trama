@@ -130,6 +130,155 @@ a.admin-tarjeta:hover {
   border-bottom: 0;
 }
 
+/* ----- Cabecera y filtros ----- */
+.admin-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.admin-cabecera .titulo-pagina {
+  margin-bottom: 0;
+}
+
+.admin-filtros {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.admin-filtros input[type="search"] {
+  flex: 1;
+  min-width: 200px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #d9ddd0;
+  border-radius: var(--radio-chico);
+}
+
+.admin-segmentos {
+  display: inline-flex;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  overflow: hidden;
+  background: var(--color-superficie);
+}
+
+.admin-segmentos button {
+  border: 0;
+  background: transparent;
+  height: 42px;
+  padding: 0 16px;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+}
+
+.admin-segmentos button[aria-pressed="true"] {
+  background: var(--color-tinte);
+  color: var(--color-primario-oscuro);
+}
+
+/* ----- Etiquetas y botones ----- */
+.admin-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8e9ec;
+  color: #3a4150;
+}
+
+.admin-badge-ok {
+  background: var(--color-tinte);
+  color: var(--color-primario-oscuro);
+}
+
+.admin-badge-alerta {
+  background: #fdf0d5;
+  color: #7a4a00;
+}
+
+.admin-tabla small {
+  display: block;
+  font-size: 12px;
+  color: var(--color-texto-suave);
+}
+
+.admin-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-chico {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+/* ----- Campos de formulario ----- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 11px 14px;
+  border: 1px solid #d9ddd0;
+  border-radius: var(--radio-chico);
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 1px;
+}
+
+.campo-ayuda {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+.campos-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.campo-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primario);
+}
+
 /* ----- Pantallas chicas ----- */
 @media (max-width: 800px) {
   .admin {
@@ -151,3 +300,4 @@ a.admin-tarjeta:hover {
     border-top: 0;
   }
 }
+

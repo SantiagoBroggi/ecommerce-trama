@@ -26,7 +26,9 @@ class Producto(Base):
     precio_anterior: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
     imagen_url: Mapped[str | None] = mapped_column(String(500))
     activo: Mapped[bool]
-    creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    creado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
 
     categoria: Mapped["Categoria"] = relationship(back_populates="productos")
     variantes: Mapped[list["Variante"]] = relationship(back_populates="producto")

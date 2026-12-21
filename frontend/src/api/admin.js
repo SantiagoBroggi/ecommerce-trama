@@ -22,6 +22,10 @@ export function editarProducto(id, datos, token) {
   return enviarJson(`/admin/productos/${id}`, "PATCH", datos, token);
 }
 
+export function obtenerProductoAdmin(id, token) {
+  return pedir(`/admin/productos/${id}`, { token });
+}
+
 // ----- Variantes -----
 export function crearVariante(productoId, datos, token) {
   return enviarJson(`/admin/productos/${productoId}/variantes`, "POST", datos, token);

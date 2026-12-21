@@ -135,6 +135,13 @@ select {
   padding: 14px 16px;
 }
 
+.mensaje-exito {
+  background: var(--color-tinte);
+  color: var(--color-primario-oscuro);
+  border-radius: var(--radio-chico);
+  padding: 14px 16px;
+}
+
 .titulo-pagina {
   font-size: 36px;
   margin-bottom: 28px;

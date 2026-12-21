@@ -50,13 +50,13 @@ def verificar_categoria(db: Session, categoria_id: int) -> None:
 def guardar(db: Session) -> None:
     try:
         db.commit()
-    except IntegrityError:
+    except IntegrityError as error:
         db.rollback()
+        logger.warning("La base rechazó los datos: %s", error.orig)
         raise HTTPException(
             status_code=422,
             detail="Los datos no cumplen las reglas de la base de datos",
         )
-
 
 # ----- Usuarios -----
 
@@ -75,6 +75,10 @@ def listar_productos_admin(db: Session = Depends(get_db)):
         .order_by(Producto.id)
     )
     return db.scalars(consulta).all()
+
+@router.get("/productos/{producto_id}", response_model=ProductoAdminOut)
+def obtener_producto_admin(producto_id: int, db: Session = Depends(get_db)):
+    return buscar_producto(db, producto_id)
 
 
 @router.post("/productos", response_model=ProductoAdminOut, status_code=status.HTTP_201_CREATED)
