@@ -5,7 +5,7 @@ import { IconoBasura } from "../../components/Iconos";
 import { useSesion } from "../../context/SesionContext";
 import "./EditorVariantes.css";
 
-const ORDEN_TALLES = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "U"];
+const ORDEN_TALLES = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "U", "ÚNICO"];
 
 // Ordena talles de ropa (S, M, L), números (38, 39, 40) y cualquier otro texto
 function compararTalles(a, b) {

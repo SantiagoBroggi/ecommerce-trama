@@ -149,6 +149,11 @@ class VarianteAdminCrear(BaseModel):
     def talle_en_mayusculas(cls, valor):
         return valor.upper()
 
+    @field_validator("color")
+    @classmethod
+    def color_con_mayuscula_inicial(cls, valor):
+        return valor.capitalize() if valor is not None else valor
+
 class VarianteAdminEditar(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -160,6 +165,11 @@ class VarianteAdminEditar(BaseModel):
     @classmethod
     def talle_en_mayusculas(cls, valor):
         return valor.upper() if valor is not None else valor
+
+    @field_validator("color")
+    @classmethod
+    def color_con_mayuscula_inicial(cls, valor):
+        return valor.capitalize() if valor is not None else valor
 
 class AjusteStock(BaseModel):
     cantidad: int = Field(ge=-100_000, le=100_000)
