@@ -6,6 +6,7 @@ import { obtenerCategorias } from "../../api/productos";
 import { IconoRemera } from "../../components/Iconos";
 import { useSesion } from "../../context/SesionContext";
 import "./ProductoForm.css";
+import EditorVariantes from "./EditorVariantes";
 
 const VACIO = {
   nombre: "",
@@ -210,6 +211,14 @@ function ProductoForm() {
           </label>
         </aside>
       </form>
+
+      {!esNuevo && (
+        <EditorVariantes
+          key={original.id}
+          productoId={original.id}
+          variantesIniciales={original.variantes}
+        />
+      )}
     </div>
   );
 }
