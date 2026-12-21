@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.mercadopago import ErrorMercadoPago, firma_valida
+from app.mercadopago import ErrorMercadoPago, firma_valida, RecursoNoEncontrado
 from app.pagos import procesar_order, procesar_pago
 
 router = APIRouter(prefix="/webhooks", tags=["Webhooks"])
@@ -31,6 +31,12 @@ def webhook_mercadopago(request: Request, db: Session = Depends(get_db)):
             procesar_order(db, data_id)
         elif tipo == "payment" and data_id:
             procesar_pago(db, data_id)
+    except RecursoNoEncontrado as error:
+        # No tiene sentido que Mercado Pago lo reintente: no va a aparecer
+        logger.warning("Aviso ignorado: %s", error)
+    except ErrorMercadoPago as error:
+        logger.error("No se pudo consultar %s %s: %s", tipo, data_id, error)
+        raise HTTPException(status_code=503, detail="No se pudo procesar el aviso")
     except ErrorMercadoPago as error:
         logger.error("No se pudo consultar %s %s: %s", tipo, data_id, error)
         raise HTTPException(status_code=503, detail="No se pudo procesar el aviso")

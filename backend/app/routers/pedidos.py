@@ -11,7 +11,7 @@ from app.dependencies import UsuarioActual
 from app.models import Pedido, PedidoItem, Variante
 from app.pagos import procesar_pago
 from app.schemas import PagoOut, PedidoCrear, PedidoOut, VerificacionPago
-from app.mercadopago import ErrorMercadoPago, crear_order
+from app.mercadopago import ErrorMercadoPago, crear_order, RecursoNoEncontrado
 
 
 
@@ -143,6 +143,8 @@ def verificar_pago(
     if pedido.estado == "pendiente":
         try:
             procesar_pago(db, datos.pago_id, pedido_esperado=pedido.id)
+        except RecursoNoEncontrado:
+            raise HTTPException(status_code=404, detail="No encontramos ese pago en Mercado Pago")
         except ErrorMercadoPago as error:
             logger.error("No se pudo verificar el pago %s del pedido %s: %s", datos.pago_id, pedido.id, error)
             raise HTTPException(status_code=502, detail="No pudimos verificar el pago. Probá en unos minutos.")

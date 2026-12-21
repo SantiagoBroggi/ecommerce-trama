@@ -18,6 +18,8 @@ ESPACIO_CLAVES = uuid.UUID("6f1c2a5e-0b7d-4c1e-9a3f-2d8b7e4c5a10")
 class ErrorMercadoPago(Exception):
     """No se pudo completar una operación con Mercado Pago."""
 
+class RecursoNoEncontrado(ErrorMercadoPago):
+    """Mercado Pago respondió 404: la order o el pago no existen."""
 
 def _dinero(valor: Decimal) -> str:
     return f"{valor:.2f}"
@@ -83,6 +85,9 @@ def _consultar(ruta: str) -> dict:
     except httpx.HTTPError as error:
         raise ErrorMercadoPago("No hubo respuesta de Mercado Pago") from error
 
+    if respuesta.status_code == 404:
+        raise RecursoNoEncontrado(f"Mercado Pago no encontró {ruta}")
+    
     if respuesta.status_code != 200:
         raise ErrorMercadoPago(f"Mercado Pago respondió {respuesta.status_code}: {respuesta.text[:300]}")
 
